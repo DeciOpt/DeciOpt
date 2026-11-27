@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeciOpt Advisory | Clarity before commitment</title>
+  <meta name="description" content="DeciOpt Advisory — Decision support, satisfaction analytics, and operational efficiency led by Stratos Kartsonakis, MSc." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter with full Greek & Latin support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: {
+              DEFAULT: '#385E61',
+              dark: '#284649',
+              deep: '#1D3537',
+              light: '#477276',
+              tint: '#EFF4F4'
+            },
+            amberbrand: {
+              DEFAULT: '#E5A253',
+              hover: '#D48E3D',
+              light: '#FBF3E8',
+              dark: '#B87424'
+            },
+            ink: {
+              DEFAULT: '#1E292B',
+              muted: '#525E62',
+              subtle: '#788589'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F6F7F6] text-ink font-sans antialiased selection:bg-amberbrand/30 selection:text-ink flex flex-col min-h-screen">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-petrol-dark/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Typographic Wordmark -->
+        <a href="#home" data-route="home" class="route-link flex flex-col group focus:outline-none">
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+            DeciOpt <span class="font-semibold text-white/95">Advisory</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Main Navigation" class="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-medium">
+          <a href="#home" data-route="home" class="route-link nav-item px-3.5 py-2 rounded-lg transition-colors">
+            <span data-i18n="nav.home">Home</span>
+          </a>
+          <a href="#services" data-route="services" class="route-link nav-item px-3.5 py-2 rounded-lg transition-colors">
+            <span data-i18n="nav.services">Services</span>
+          </a>
+          <a href="#methodology" data-route="methodology" class="route-link nav-item px-3.5 py-2 rounded-lg transition-colors">
+            <span data-i18n="nav.methodology">Methodology &amp; Work</span>
+          </a>
+          <a href="#about" data-route="about" class="route-link nav-item px-3.5 py-2 rounded-lg transition-colors">
+            <span data-i18n="nav.about">About</span>
+          </a>
+          <a href="#contact" data-route="contact" class="route-link nav-item px-3.5 py-2 rounded-lg transition-colors">
+            <span data-i18n="nav.contact">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Language Switcher EN | ΕΛ -->
+          <div class="inline-flex items-center rounded-lg bg-white/10 p-1 border border-white/15" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              data-lang="en"
+              class="lang-btn px-2.5 py-1 rounded-md text-xs font-bold tracking-wide transition-all cursor-pointer"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-lang="el"
+              class="lang-btn px-2.5 py-1 rounded-md text-xs font-bold tracking-wide transition-all cursor-pointer"
+            >
+              ΕΛ
+            </button>
+          </div>
+
+          <!-- Desktop Primary CTA -->
+          <a
+            href="#contact"
+            data-route="contact"
+            class="route-link hidden sm:inline-flex items-center justify-center px-4 lg:px-5 py-2.5 rounded-lg text-xs lg:text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-all shadow-sm"
+          >
+            <span data-i18n="nav.cta">Request a Consultation</span>
+          </a>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-white/90 hover:text-white hover:bg-white/10 focus:outline-none transition-colors"
+          >
+            <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-petrol-deep border-t border-white/10 px-4 pt-3 pb-6 space-y-1.5">
+      <a href="#home" data-route="home" class="route-link mobile-nav-item block px-3.5 py-2.5 rounded-lg text-base font-medium">
+        <span data-i18n="nav.home">Home</span>
+      </a>
+      <a href="#services" data-route="services" class="route-link mobile-nav-item block px-3.5 py-2.5 rounded-lg text-base font-medium">
+        <span data-i18n="nav.services">Services</span>
+      </a>
+      <a href="#methodology" data-route="methodology" class="route-link mobile-nav-item block px-3.5 py-2.5 rounded-lg text-base font-medium">
+        <span data-i18n="nav.methodology">Methodology &amp; Work</span>
+      </a>
+      <a href="#about" data-route="about" class="route-link mobile-nav-item block px-3.5 py-2.5 rounded-lg text-base font-medium">
+        <span data-i18n="nav.about">About</span>
+      </a>
+      <a href="#contact" data-route="contact" class="route-link mobile-nav-item block px-3.5 py-2.5 rounded-lg text-base font-medium">
+        <span data-i18n="nav.contact">Contact</span>
+      </a>
+      <div class="pt-3">
+        <a href="#contact" data-route="contact" class="route-link block w-full text-center px-5 py-3 rounded-lg text-base font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover">
+          <span data-i18n="nav.cta">Request a Consultation</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Multi-Page View Container -->
+  <main class="flex-1">
+
+    <!-- =====================================================================
+         PAGE 1: HOME (ΑΡΧΙΚΗ)
+    ====================================================================== -->
+    <div id="page-home" class="page-view">
+      <!-- Focused Hero Banner -->
+      <section class="relative bg-gradient-to-br from-petrol-dark via-petrol to-petrol-dark text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.045] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="max-w-3xl space-y-6">
+            <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15">
+              <span class="text-xs font-semibold tracking-wider uppercase text-amberbrand" data-i18n="home.badge">
+                Customer Satisfaction &middot; Smart Decision Systems &middot; Operational Efficiency
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-display text-lg sm:text-xl font-semibold text-white/90 tracking-tight">
+                DeciOpt Advisory
+              </p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+                <span data-i18n="home.tagline">Clarity before commitment</span><span class="text-amberbrand">.</span>
+              </h1>
+            </div>
+
+            <p class="text-lg sm:text-xl text-white/85 leading-relaxed" data-i18n="home.subtitle">
+              Analytical decision support, customer and employee satisfaction modeling, and operational efficiency consulting for organizations that need steady choices under uncertainty.
+            </p>
+
+            <div class="pt-3 flex flex-col sm:flex-row gap-4">
+              <a href="#contact" data-route="contact" class="route-link inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-base font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-all shadow-md">
+                <span data-i18n="home.primaryCta">Request a Consultation</span>
+                <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#services" data-route="services" class="route-link inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-base font-semibold text-white border border-white/25 hover:bg-white/10 transition-all">
+                <span data-i18n="home.secondaryCta">Explore Services</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick 3-Pillar Overview Cards -->
+      <section class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-dark" data-i18n="home.pillarsEyebrow">Core Practice Areas</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1.5 tracking-tight" data-i18n="home.pillarsTitle">
+              Three pillars of structured clarity
+            </h2>
+          </div>
+          <a href="#services" data-route="services" class="route-link inline-flex items-center text-sm font-semibold text-petrol hover:text-amberbrand-dark transition-colors">
+            <span data-i18n="home.viewAllServices">View detailed service breakdown</span>
+            <svg class="ml-1.5 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Pillar Card 1 -->
+          <a href="#services" data-route="services" class="route-link group bg-white rounded-2xl border border-slate-200/90 p-7 shadow-sm hover:shadow-md hover:border-petrol/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-petrol-tint text-petrol flex items-center justify-center mb-5 group-hover:bg-petrol group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink group-hover:text-petrol transition-colors" data-i18n="home.p1Title">
+                Customer &amp; Employee Satisfaction Analytics
+              </h3>
+              <p class="text-sm text-ink-muted mt-2.5 leading-relaxed" data-i18n="home.p1Desc">
+                Move beyond surface averages to uncover what actually drives loyalty, retention, and service quality.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-petrol group-hover:text-amberbrand-dark">
+              <span data-i18n="home.learnMore">Explore service</span>
+              <svg class="ml-1.5 w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <!-- Pillar Card 2 -->
+          <a href="#services" data-route="services" class="route-link group bg-white rounded-2xl border border-slate-200/90 p-7 shadow-sm hover:shadow-md hover:border-petrol/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-petrol-tint text-petrol flex items-center justify-center mb-5 group-hover:bg-petrol group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink group-hover:text-petrol transition-colors" data-i18n="home.p2Title">
+                Smart Decision Systems &amp; Dashboards
+              </h3>
+              <p class="text-sm text-ink-muted mt-2.5 leading-relaxed" data-i18n="home.p2Desc">
+                Multi-criteria evaluation models and tailored dashboards built to keep strategic decisions steady when assumptions shift.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-petrol group-hover:text-amberbrand-dark">
+              <span data-i18n="home.learnMore">Explore service</span>
+              <svg class="ml-1.5 w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <!-- Pillar Card 3 -->
+          <a href="#services" data-route="services" class="route-link group bg-white rounded-2xl border border-slate-200/90 p-7 shadow-sm hover:shadow-md hover:border-petrol/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-petrol-tint text-petrol flex items-center justify-center mb-5 group-hover:bg-petrol group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink group-hover:text-petrol transition-colors" data-i18n="home.p3Title">
+                Operational Efficiency &amp; Process Optimization
+              </h3>
+              <p class="text-sm text-ink-muted mt-2.5 leading-relaxed" data-i18n="home.p3Desc">
+                Identify workflow friction, resource bottlenecks, and operational blind spots with lean, practical execution plans.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-petrol group-hover:text-amberbrand-dark">
+              <span data-i18n="home.learnMore">Explore service</span>
+              <svg class="ml-1.5 w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Executive Positioning Banner -->
+      <section class="pb-16 sm:pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-petrol-dark rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden">
+          <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-amberbrand/10 to-transparent pointer-events-none"></div>
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl space-y-3">
+              <p class="text-xs font-bold uppercase tracking-widest text-amberbrand" data-i18n="home.posEyebrow">
+                Beyond Surface Dashboards
+              </p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug" data-i18n="home.posTitle">
+                Decisions built to hold under uncertainty
+              </h2>
+              <p class="text-sm sm:text-base text-white/80 leading-relaxed" data-i18n="home.posDesc">
+                Data alone does not guarantee sound judgment. We combine multi-criteria decision analysis, sensitivity testing, and real-world operational diagnostics so your choices withstand shifting conditions.
+              </p>
+            </div>
+            <div class="flex-shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <a href="#methodology" data-route="methodology" class="route-link inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-colors shadow-sm">
+                <span data-i18n="home.posCta">Explore Methodology &amp; Work</span>
+                <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#about" data-route="about" class="route-link inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold text-white/90 border border-white/20 hover:bg-white/10 transition-colors">
+                <span data-i18n="home.posAbout">Meet the Founder</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 2: SERVICES (ΥΠΗΡΕΣΙΕΣ)
+    ====================================================================== -->
+    <div id="page-services" class="page-view hidden">
+      <!-- Dedicated Page Header Banner -->
+      <section class="bg-petrol-dark text-white border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <p class="text-xs font-bold uppercase tracking-widest text-amberbrand" data-i18n="services.eyebrow">
+            Advisory Services
+          </p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 tracking-tight" data-i18n="services.title">
+            Structured analytical support for critical decisions
+          </h1>
+          <p class="text-base sm:text-lg text-white/80 mt-4 max-w-3xl leading-relaxed" data-i18n="services.subtitle">
+            Each engagement is scoped around a clear problem, a transparent analytical framework, and tangible deliverables ready for leadership action.
+          </p>
+        </div>
+      </section>
+
+      <!-- Detailed Breakdown of 3 Core Services -->
+      <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        
+        <!-- Detailed Service 1 -->
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-petrol-tint text-petrol font-display font-bold text-lg flex items-center justify-center flex-shrink-0">
+                01
+              </span>
+              <div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink" data-i18n="services.s1.title">
+                  Customer &amp; Employee Satisfaction Analytics
+                </h2>
+                <p class="text-sm text-ink-muted mt-1" data-i18n="services.s1.tagline">
+                  Driver-level diagnostics replacing generic satisfaction scores
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-inquire-service="Satisfaction Analytics"
+              class="inquire-service-btn inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-colors cursor-pointer self-start lg:self-auto"
+            >
+              <span data-i18n="services.inquireBtn">Inquire About This Service</span>
+              <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-2xl bg-[#F6F7F6] border border-slate-200/70">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-2" data-i18n="services.lblProblem">
+                The Problem
+              </span>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed" data-i18n="services.s1.problem">
+                Aggregate survey averages hide where customer or employee satisfaction is actually eroding, leading organizations to invest in low-impact fixes while core friction persists.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-petrol-tint/60 border border-petrol/15">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-petrol mb-2" data-i18n="services.lblApproach">
+                Analytical Approach
+              </span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed" data-i18n="services.s1.approach">
+                Questionnaire calibration, multi-criteria satisfaction modeling (including MUSA-inspired preference disaggregation), and segment-level driver analysis across touchpoints.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amberbrand-light/75 border border-amberbrand/30">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-amberbrand-dark mb-2" data-i18n="services.lblDeliverables">
+                Tangible Deliverables &amp; Outcomes
+              </span>
+              <p class="text-sm sm:text-base text-ink font-medium leading-relaxed" data-i18n="services.s1.outcome">
+                Action-priority matrix ranking high-leverage improvement areas, clear segment diagnostics, and an executive briefing tailored for immediate managerial follow-through.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Detailed Service 2 -->
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-petrol-tint text-petrol font-display font-bold text-lg flex items-center justify-center flex-shrink-0">
+                02
+              </span>
+              <div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink" data-i18n="services.s2.title">
+                  Smart Decision Systems &amp; Dashboards
+                </h2>
+                <p class="text-sm text-ink-muted mt-1" data-i18n="services.s2.tagline">
+                  Multi-criteria decision frameworks tested for stability under uncertainty
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-inquire-service="Smart Decision Systems"
+              class="inquire-service-btn inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-colors cursor-pointer self-start lg:self-auto"
+            >
+              <span data-i18n="services.inquireBtn">Inquire About This Service</span>
+              <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-2xl bg-[#F6F7F6] border border-slate-200/70">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-2" data-i18n="services.lblProblem">
+                The Problem
+              </span>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed" data-i18n="services.s2.problem">
+                Strategic investments, vendor selections, and resource allocations involve conflicting criteria, subjective weights, and uncertainty—making ad-hoc spreadsheets fragile.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-petrol-tint/60 border border-petrol/15">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-petrol mb-2" data-i18n="services.lblApproach">
+                Analytical Approach
+              </span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed" data-i18n="services.s2.approach">
+                Structured criteria hierarchy design, preference weighting elicitation, robustness/sensitivity analysis across weight perturbations, and decision-oriented KPI synthesis.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amberbrand-light/75 border border-amberbrand/30">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-amberbrand-dark mb-2" data-i18n="services.lblDeliverables">
+                Tangible Deliverables &amp; Outcomes
+              </span>
+              <p class="text-sm sm:text-base text-ink font-medium leading-relaxed" data-i18n="services.s2.outcome">
+                Custom decision-support scoring tool or interactive dashboard, documented sensitivity bounds showing when rankings hold, and transparent audit trails for stakeholders.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Detailed Service 3 -->
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-petrol-tint text-petrol font-display font-bold text-lg flex items-center justify-center flex-shrink-0">
+                03
+              </span>
+              <div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink" data-i18n="services.s3.title">
+                  Operational Efficiency &amp; Process Optimization
+                </h2>
+                <p class="text-sm text-ink-muted mt-1" data-i18n="services.s3.tagline">
+                  Workflow diagnostics and lean process redesign for measurable throughput gains
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-inquire-service="Operational Efficiency"
+              class="inquire-service-btn inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-colors cursor-pointer self-start lg:self-auto"
+            >
+              <span data-i18n="services.inquireBtn">Inquire About This Service</span>
+              <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-2xl bg-[#F6F7F6] border border-slate-200/70">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-ink-subtle mb-2" data-i18n="services.lblProblem">
+                The Problem
+              </span>
+              <p class="text-sm sm:text-base text-ink-muted leading-relaxed" data-i18n="services.s3.problem">
+                Growing teams and service operations often accumulate repetitive handoffs, scheduling delays, and inconsistent execution that quietly erode margins and quality.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-petrol-tint/60 border border-petrol/15">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-petrol mb-2" data-i18n="services.lblApproach">
+                Analytical Approach
+              </span>
+              <p class="text-sm sm:text-base text-ink leading-relaxed" data-i18n="services.s3.approach">
+                End-to-end operational flow mapping, bottleneck and cycle-time diagnostics, resource utilization review, and targeted process standardization.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amberbrand-light/75 border border-amberbrand/30">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-amberbrand-dark mb-2" data-i18n="services.lblDeliverables">
+                Tangible Deliverables &amp; Outcomes
+              </span>
+              <p class="text-sm sm:text-base text-ink font-medium leading-relaxed" data-i18n="services.s3.outcome">
+                Streamlined standard operating workflows, prioritized quick-win vs. structural interventions, and practical tracking metrics for sustained efficiency.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 3: METHODOLOGY & WORK (ΜΕΘΟΔΟΛΟΓΙΑ & ΕΡΓΑ)
+    ====================================================================== -->
+    <div id="page-methodology" class="page-view hidden">
+      <!-- Dedicated Page Header Banner -->
+      <section class="bg-petrol-dark text-white border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <p class="text-xs font-bold uppercase tracking-widest text-amberbrand" data-i18n="method.eyebrow">
+            Methodology &amp; Selected Work
+          </p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 tracking-tight" data-i18n="method.title">
+            Disciplined method, proven in practice
+          </h1>
+          <p class="text-base sm:text-lg text-white/80 mt-4 max-w-3xl leading-relaxed" data-i18n="method.subtitle">
+            How we structure ambiguous problems, stress-test decision criteria, and deliver reliable outcomes across organizations and sectors.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3-Step Engagement Methodology -->
+      <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-dark" data-i18n="method.stepsEyebrow">
+            3-Step Engagement Methodology
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1.5 tracking-tight" data-i18n="method.stepsTitle">
+            From problem framing to stress-tested execution
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-display text-3xl font-bold text-petrol">01</span>
+              <span class="h-px flex-1 bg-slate-200 ml-4"></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink" data-i18n="method.step1Title">
+              Diagnose &amp; Structure
+            </h3>
+            <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="method.step1Desc">
+              Clarify strategic objectives, map operational constraints, and audit available datasets so the true decision problem is framed accurately from day one.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-display text-3xl font-bold text-amberbrand-dark">02</span>
+              <span class="h-px flex-1 bg-slate-200 ml-4"></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink" data-i18n="method.step2Title">
+              Model, Weight &amp; Stress-Test
+            </h3>
+            <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="method.step2Desc">
+              Build multi-criteria or satisfaction models, calibrate criterion weights, and run sensitivity checks to verify that conclusions remain steady under uncertainty.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-display text-3xl font-bold text-petrol">03</span>
+              <span class="h-px flex-1 bg-slate-200 ml-4"></span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink" data-i18n="method.step3Title">
+              Actionable Decisions &amp; Dashboards
+            </h3>
+            <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed" data-i18n="method.step3Desc">
+              Translate analytical outputs into clear priority rankings, lightweight decision dashboards, and concrete action plans ready for confident execution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work & Case Highlights -->
+      <section class="pb-16 sm:pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 pt-4 border-t border-slate-200/80">
+          <p class="text-xs font-bold uppercase tracking-widest text-amberbrand-dark mt-6" data-i18n="method.casesEyebrow">
+            Selected Work &amp; Case Highlights
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1.5 tracking-tight" data-i18n="method.casesTitle">
+            Representative projects &amp; analytical experience
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Case Study 1 -->
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-petrol-tint text-petrol" data-i18n="method.c1Tag">
+                Energy Sector
+              </span>
+              <h3 class="font-display text-xl font-bold text-ink mt-4" data-i18n="method.c1Title">
+                Employee Satisfaction Analytics
+              </h3>
+
+              <dl class="mt-6 space-y-4 text-sm leading-relaxed">
+                <div>
+                  <dt class="font-bold text-ink" data-i18n="method.lblContext">Context</dt>
+                  <dd class="text-ink-muted mt-1" data-i18n="method.c1Context">
+                    Organizational employee satisfaction assessment across diverse workforce groups and operational units.
+                  </dd>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <dt class="font-bold text-ink" data-i18n="method.lblApproach">Approach</dt>
+                  <dd class="text-ink-muted mt-1" data-i18n="method.c1Approach">
+                    Structured survey analysis isolating key drivers of workplace satisfaction and organizational friction points rather than relying on surface averages.
+                  </dd>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <dt class="font-bold text-petrol" data-i18n="method.lblOutcome">Outcome</dt>
+                  <dd class="text-ink font-medium mt-1" data-i18n="method.c1Outcome">
+                    Clear, prioritized roadmap guiding targeted leadership and human-resources interventions.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-petrol-tint text-petrol" data-i18n="method.c2Tag">
+                Institutional &amp; Higher Education Data
+              </span>
+              <h3 class="font-display text-xl font-bold text-ink mt-4" data-i18n="method.c2Title">
+                Graduate Tracking &amp; Institutional Data Analytics
+              </h3>
+
+              <dl class="mt-6 space-y-4 text-sm leading-relaxed">
+                <div>
+                  <dt class="font-bold text-ink" data-i18n="method.lblContext">Context</dt>
+                  <dd class="text-ink-muted mt-1" data-i18n="method.c2Context">
+                    Large-scale graduate employment and career tracking datasets across engineering disciplines, including EUROGRADUATE reporting workflows.
+                  </dd>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <dt class="font-bold text-ink" data-i18n="method.lblApproach">Approach</dt>
+                  <dd class="text-ink-muted mt-1" data-i18n="method.c2Approach">
+                    Rigorous data cleaning, schema validation, structured dataset/API handling, and multi-dimensional analytical reporting.
+                  </dd>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <dt class="font-bold text-petrol" data-i18n="method.lblOutcome">Outcome</dt>
+                  <dd class="text-ink font-medium mt-1" data-i18n="method.c2Outcome">
+                    Reliable, audit-ready insights supporting institutional evaluation and longitudinal career outcomes analysis.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-petrol-tint text-petrol" data-i18n="method.c3Tag">
+                Hospitality &middot; Chania
+              </span>
+              <h3 class="font-display text-xl font-bold text-ink mt-4" data-i18n="method.c3Title">
+                Operational Efficiency &amp; Guest Experience Audit
+              </h3>
+
+              <dl class="mt-6 space-y-4 text-sm leading-relaxed">
+                <div>
+                  <dt class="font-bold text-ink" data-i18n="method.lblContext">Context</dt>
+                  <dd class="text-ink-muted mt-1" data-i18n="method.c3Context">
+                    Daily operational workflow and guest experience review for boutique accommodation in Chania.
+                  </dd>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <dt class="font-bold text-ink" data-i18n="method.lblApproach">Approach</dt>
+                  <dd class="text-ink-muted mt-1" data-i18n="method.c3Approach">
+                    End-to-end review of operational routines, recurring bottlenecks, and high-impact guest satisfaction touchpoints.
+                  </dd>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <dt class="font-bold text-petrol" data-i18n="method.lblOutcome">Outcome</dt>
+                  <dd class="text-ink font-medium mt-1" data-i18n="method.c3Outcome">
+                    Practical, low-friction recommendations that streamlined daily operations and strengthened service consistency.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Action Strip -->
+        <div class="mt-12 bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-xl font-bold text-ink" data-i18n="method.ctaTitle">
+              Have a similar decision or analytical challenge?
+            </h3>
+            <p class="text-sm text-ink-muted mt-1" data-i18n="method.ctaDesc">
+              Let’s discuss how a structured diagnostic can bring clarity before you commit resources.
+            </p>
+          </div>
+          <a href="#contact" data-route="contact" class="route-link inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-colors flex-shrink-0">
+            <span data-i18n="method.ctaBtn">Schedule a Discovery Call</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 4: ABOUT (ΣΧΕΤΙΚΑ / ΠΡΟΦΙΛ)
+    ====================================================================== -->
+    <div id="page-about" class="page-view hidden">
+      <!-- Dedicated Page Header Banner -->
+      <section class="bg-petrol-dark text-white border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <p class="text-xs font-bold uppercase tracking-widest text-amberbrand" data-i18n="about.eyebrow">
+            About DeciOpt Advisory
+          </p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 tracking-tight" data-i18n="about.title">
+            Rigorous methodology, practical execution
+          </h1>
+          <p class="text-base sm:text-lg text-white/80 mt-4 max-w-3xl leading-relaxed" data-i18n="about.subtitle">
+            Founded to bridge quantitative decision science with real-world operational leadership.
+          </p>
+        </div>
+      </section>
+
+      <!-- Executive Bio & Credentials Section -->
+      <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Left Monogram & Identity Card -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="flex items-center gap-4">
+                <!-- Clean Monogram Badge -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-petrol text-white flex items-center justify-center font-display text-2xl sm:text-3xl font-bold tracking-tight border-2 border-amberbrand/60 shadow-sm flex-shrink-0">
+                  SK
+                </div>
+                <div>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight">
+                    Stratos Kartsonakis, MSc
+                  </h2>
+                  <p class="text-sm sm:text-base font-semibold text-petrol mt-1" data-i18n="about.role">
+                    Founder &amp; Decision &amp; Analytics Consultant
+                  </p>
+                </div>
+              </div>
+
+              <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#F6F7F6] border border-slate-200/80 text-xs sm:text-sm font-medium text-ink-muted">
+                <svg class="w-4 h-4 text-amberbrand-dark flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span data-i18n="about.location">Chania, Crete &middot; Advisory across Greece &amp; Europe</span>
+              </div>
+
+              <!-- Core Competencies List -->
+              <div class="pt-2 space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-ink-subtle" data-i18n="about.compTitle">
+                  Core Competencies
+                </h3>
+                <ul class="space-y-2.5 text-sm font-medium text-ink">
+                  <li class="flex items-start gap-3 p-3 rounded-xl bg-[#F6F7F6] border border-slate-200/70">
+                    <span class="w-2 h-2 rounded-full bg-amberbrand mt-1.5 flex-shrink-0"></span>
+                    <span data-i18n="about.comp1">Multi-Criteria Decision Analysis (MCDA) &amp; Weight Calibration</span>
+                  </li>
+                  <li class="flex items-start gap-3 p-3 rounded-xl bg-[#F6F7F6] border border-slate-200/70">
+                    <span class="w-2 h-2 rounded-full bg-petrol mt-1.5 flex-shrink-0"></span>
+                    <span data-i18n="about.comp2">Model Robustness &amp; Sensitivity Analysis Under Uncertainty</span>
+                  </li>
+                  <li class="flex items-start gap-3 p-3 rounded-xl bg-[#F6F7F6] border border-slate-200/70">
+                    <span class="w-2 h-2 rounded-full bg-amberbrand mt-1.5 flex-shrink-0"></span>
+                    <span data-i18n="about.comp3">Customer &amp; Employee Satisfaction Modeling</span>
+                  </li>
+                  <li class="flex items-start gap-3 p-3 rounded-xl bg-[#F6F7F6] border border-slate-200/70">
+                    <span class="w-2 h-2 rounded-full bg-petrol mt-1.5 flex-shrink-0"></span>
+                    <span data-i18n="about.comp4">Institutional Data Management &amp; Operational Optimization</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Executive Bio Narrative -->
+            <div class="lg:col-span-7 lg:pl-6 space-y-5 text-base sm:text-lg text-ink-muted leading-relaxed">
+              <p data-i18n="about.bioP1">
+                Stratos Kartsonakis is the founder of DeciOpt Advisory, specializing in multi-criteria decision analysis, satisfaction measurement, and operational efficiency. Alongside his doctoral research in decision support systems and model robustness, he brings hands-on experience in data management, institutional tracking studies, and organizational satisfaction analytics—including employee satisfaction analysis projects for major organizations.
+              </p>
+              <p data-i18n="about.bioP2">
+                His academic and applied work focuses on a practical question faced by every leadership team: how to structure complex choices, weigh competing priorities transparently, and verify that a decision holds up when underlying assumptions shift.
+              </p>
+              <p data-i18n="about.bioP3">
+                Through DeciOpt Advisory, he partners directly with business owners, executives, and institutions—translating rigorous analytical methods into clear, usable tools without unnecessary complexity.
+              </p>
+
+              <div class="pt-5 flex flex-wrap gap-4">
+                <a href="#contact" data-route="contact" class="route-link inline-flex items-center px-6 py-3.5 rounded-xl text-sm font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-colors shadow-sm">
+                  <span data-i18n="about.ctaPrimary">Connect with Stratos</span>
+                  <svg class="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+                <a href="#methodology" data-route="methodology" class="route-link inline-flex items-center px-6 py-3.5 rounded-xl text-sm font-semibold text-petrol border border-petrol/25 hover:bg-petrol-tint transition-colors">
+                  <span data-i18n="about.ctaSecondary">View Selected Work</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 5: CONTACT (ΕΠΙΚΟΙΝΩΝΙΑ)
+    ====================================================================== -->
+    <div id="page-contact" class="page-view hidden">
+      <!-- Dedicated Page Header Banner -->
+      <section class="bg-petrol-dark text-white border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <p class="text-xs font-bold uppercase tracking-widest text-amberbrand" data-i18n="contact.eyebrow">
+            Contact &amp; Consultation
+          </p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 tracking-tight" data-i18n="contact.title">
+            Start a focused conversation
+          </h1>
+          <p class="text-base sm:text-lg text-white/80 mt-4 max-w-3xl leading-relaxed" data-i18n="contact.subtitle">
+            Reach out directly or send a brief overview of your challenge to schedule an introductory consultation.
+          </p>
+        </div>
+      </section>
+
+      <!-- Direct Contact Card + Consultation Form -->
+      <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left Direct Contact Card (Matching Business Card) -->
+          <div class="lg:col-span-5 bg-petrol text-white rounded-3xl p-7 sm:p-9 shadow-md space-y-6">
+            <div class="border-b border-white/15 pb-5">
+              <p class="font-display text-2xl font-bold text-white">DeciOpt Advisory</p>
+              <p class="text-sm font-semibold text-amberbrand mt-1" data-i18n="home.tagline">
+                Clarity before commitment
+              </p>
+            </div>
+
+            <div>
+              <p class="text-lg font-bold text-white">Stratos Kartsonakis, MSc</p>
+              <p class="text-sm text-white/80 mt-0.5" data-i18n="contact.cardRole">
+                Decision &amp; Analytics Consultant
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-1">
+              <!-- Location -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-full bg-white/10 text-amberbrand flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-white/65" data-i18n="contact.lblLocation">Location</span>
+                  <span class="text-sm sm:text-base font-medium text-white" data-i18n="contact.locationValue">Chania, Crete, Greece</span>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-full bg-amberbrand text-petrol-deep flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-white/65" data-i18n="contact.lblPhone">Phone</span>
+                  <a href="tel:+306976657490" class="text-sm sm:text-base font-semibold text-white hover:text-amberbrand transition-colors">
+                    (+30) 697 665 7490
+                  </a>
+                </div>
+              </div>
+
+              <!-- Email + Copy Button -->
+              <div class="flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-full bg-amberbrand/20 border border-amberbrand/50 text-amberbrand flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <span class="block text-xs uppercase tracking-wider text-white/65" data-i18n="contact.lblEmail">Email</span>
+                  <a href="mailto:decioptadvisory@gmail.com" class="text-sm sm:text-base font-semibold text-white hover:text-amberbrand transition-colors break-all">
+                    decioptadvisory@gmail.com
+                  </a>
+                  <div class="mt-2">
+                    <button
+                      id="copy-email-btn"
+                      type="button"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5 text-amberbrand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                      </svg>
+                      <span id="copy-email-text" data-i18n="contact.copyEmail">Copy Email</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/15 text-xs text-white/75 leading-relaxed" data-i18n="contact.cardNote">
+              Available for in-person consultations in Crete and remote advisory engagements across Greece and Europe.
+            </div>
+          </div>
+
+          <!-- Right Interactive Consultation Request Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-sm">
+            <h2 class="font-display text-2xl font-bold text-ink" data-i18n="contact.formTitle">
+              Request a Consultation
+            </h2>
+            <p class="text-sm text-ink-muted mt-1" data-i18n="contact.formSubtitle">
+              Complete the form below and we will respond within one business day.
+            </p>
+
+            <form id="consultation-form" class="mt-6 space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="full-name" class="block text-sm font-semibold text-ink mb-1.5">
+                    <span data-i18n="contact.fName">Full Name</span> <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="fullName"
+                    required
+                    data-i18n-placeholder="contact.fNamePh"
+                    placeholder="e.g. Alex Papadopoulos"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-petrol focus:border-petrol transition-all"
+                  />
+                  <p id="error-name" class="hidden text-xs text-red-600 mt-1" data-i18n="contact.errName">
+                    Please enter your name.
+                  </p>
+                </div>
+
+                <div>
+                  <label for="organization" class="block text-sm font-semibold text-ink mb-1.5" data-i18n="contact.fOrg">
+                    Organization / Company
+                  </label>
+                  <input
+                    type="text"
+                    id="organization"
+                    name="organization"
+                    data-i18n-placeholder="contact.fOrgPh"
+                    placeholder="e.g. Aegean Hospitality Group"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-petrol focus:border-petrol transition-all"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-ink mb-1.5">
+                    <span data-i18n="contact.fEmail">Email Address</span> <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="you@organization.com"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-petrol focus:border-petrol transition-all"
+                  />
+                  <p id="error-email" class="hidden text-xs text-red-600 mt-1" data-i18n="contact.errEmail">
+                    Please enter a valid email address.
+                  </p>
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-ink mb-1.5" data-i18n="contact.fPhone">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+30 69X XXX XXXX"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-petrol focus:border-petrol transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="interest" class="block text-sm font-semibold text-ink mb-1.5" data-i18n="contact.fService">
+                  Service of Interest
+                </label>
+                <select
+                  id="interest"
+                  name="interest"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-ink bg-white focus:outline-none focus:ring-2 focus:ring-petrol focus:border-petrol transition-all"
+                >
+                  <option value="Satisfaction Analytics" data-i18n="contact.opt1">Customer &amp; Employee Satisfaction Analytics</option>
+                  <option value="Smart Decision Systems" data-i18n="contact.opt2">Smart Decision Systems &amp; Dashboards</option>
+                  <option value="Operational Efficiency" data-i18n="contact.opt3">Operational Efficiency &amp; Process Optimization</option>
+                  <option value="General Inquiry" data-i18n="contact.opt4">General Advisory Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-ink mb-1.5">
+                  <span data-i18n="contact.fMessage">Brief Message</span> <span class="text-red-600">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  data-i18n-placeholder="contact.fMessagePh"
+                  placeholder="Briefly describe the decision challenge, satisfaction survey, or operational process you would like to discuss..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-petrol focus:border-petrol transition-all"
+                ></textarea>
+                <p id="error-message" class="hidden text-xs text-red-600 mt-1" data-i18n="contact.errMessage">
+                  Please provide a brief summary of your inquiry.
+                </p>
+              </div>
+
+              <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-amberbrand text-petrol-deep hover:bg-amberbrand-hover transition-all shadow-sm cursor-pointer"
+                >
+                  <span data-i18n="contact.submitBtn">Submit Consultation Request</span>
+                </button>
+                <span class="text-xs text-ink-subtle" data-i18n="contact.responseNote">
+                  Direct &amp; confidential communication.
+                </span>
+              </div>
+            </form>
+
+            <!-- Instant Confirmation Feedback State -->
+            <div id="form-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-petrol-tint border border-petrol/20 space-y-4">
+              <div class="flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-full bg-petrol text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-ink" data-i18n="contact.confirmTitle">
+                    Consultation Request Ready
+                  </h3>
+                  <p id="confirmation-summary" class="text-sm text-ink-muted mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  id="mailto-launch-btn"
+                  href="mailto:decioptadvisory@gmail.com"
+                  class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-petrol text-white hover:bg-petrol-dark transition-colors"
+                >
+                  <span data-i18n="contact.sendEmailClient">Send via Email Client</span>
+                </a>
+                <button
+                  id="reset-form-btn"
+                  type="button"
+                  class="inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-medium text-ink-muted hover:text-ink border border-slate-300 bg-white transition-colors cursor-pointer"
+                >
+                  <span data-i18n="contact.editBtn">Edit Request</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Shared Multi-Page Footer -->
+  <footer class="bg-petrol-deep text-white/80 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <span class="font-display text-lg font-bold text-white">DeciOpt Advisory</span>
+          <span class="mx-2 text-white/30">&middot;</span>
+          <span class="text-sm font-medium text-amberbrand" data-i18n="home.tagline">Clarity before commitment</span>
+        </div>
+
+        <!-- Footer Page Links -->
+        <nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
+          <a href="#home" data-route="home" class="route-link hover:text-amberbrand transition-colors" data-i18n="nav.home">Home</a>
+          <a href="#services" data-route="services" class="route-link hover:text-amberbrand transition-colors" data-i18n="nav.services">Services</a>
+          <a href="#methodology" data-route="methodology" class="route-link hover:text-amberbrand transition-colors" data-i18n="nav.methodology">Methodology &amp; Work</a>
+          <a href="#about" data-route="about" class="route-link hover:text-amberbrand transition-colors" data-i18n="nav.about">About</a>
+          <a href="#contact" data-route="contact" class="route-link hover:text-amberbrand transition-colors" data-i18n="nav.contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-white/60">
+        <p>Stratos Kartsonakis, MSc &mdash; <span data-i18n="contact.cardRole">Decision &amp; Analytics Consultant</span></p>
+        <p>&copy; 2026 DeciOpt Advisory. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Multi-Page Router, Bilingual Dictionary (EN / EL), and Interactive Form Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Bilingual Dictionary: English (en) & Professional Business Greek (el)
+      const translations = {
+        en: {
+          'nav.home': 'Home',
+          'nav.services': 'Services',
+          'nav.methodology': 'Methodology & Work',
+          'nav.about': 'About',
+          'nav.contact': 'Contact',
+          'nav.cta': 'Request a Consultation',
+
+          'home.badge': 'Customer Satisfaction · Smart Decision Systems · Operational Efficiency',
+          'home.tagline': 'Clarity before commitment',
+          'home.subtitle': 'Analytical decision support, customer and employee satisfaction modeling, and operational efficiency consulting for organizations that need steady choices under uncertainty.',
+          'home.primaryCta': 'Request a Consultation',
+          'home.secondaryCta': 'Explore Services',
+          'home.pillarsEyebrow': 'Core Practice Areas',
+          'home.pillarsTitle': 'Three pillars of structured clarity',
+          'home.viewAllServices': 'View detailed service breakdown',
+          'home.p1Title': 'Customer & Employee Satisfaction Analytics',
+          'home.p1Desc': 'Move beyond surface averages to uncover what actually drives loyalty, retention, and service quality.',
+          'home.p2Title': 'Smart Decision Systems & Dashboards',
+          'home.p2Desc': 'Multi-criteria evaluation models and tailored dashboards built to keep strategic decisions steady when assumptions shift.',
+          'home.p3Title': 'Operational Efficiency & Process Optimization',
+          'home.p3Desc': 'Identify workflow friction, resource bottlenecks, and operational blind spots with lean, practical execution plans.',
+          'home.learnMore': 'Explore service',
+          'home.posEyebrow': 'Beyond Surface Dashboards',
+          'home.posTitle': 'Decisions built to hold under uncertainty',
+          'home.posDesc': 'Data alone does not guarantee sound judgment. We combine multi-criteria decision analysis, sensitivity testing, and real-world operational diagnostics so your choices withstand shifting conditions.',
+          'home.posCta': 'Explore Methodology & Work',
+          'home.posAbout': 'Meet the Founder',
+
+          'services.eyebrow': 'Advisory Services',
+          'services.title': 'Structured analytical support for critical decisions',
+          'services.subtitle': 'Each engagement is scoped around a clear problem, a transparent analytical framework, and tangible deliverables ready for leadership action.',
+          'services.inquireBtn': 'Inquire About This Service',
+          'services.lblProblem': 'The Problem',
+          'services.lblApproach': 'Analytical Approach',
+          'services.lblDeliverables': 'Tangible Deliverables & Outcomes',
+
+          'services.s1.title': 'Customer & Employee Satisfaction Analytics',
+          'services.s1.tagline': 'Driver-level diagnostics replacing generic satisfaction scores',
+          'services.s1.problem': 'Aggregate survey averages hide where customer or employee satisfaction is actually eroding, leading organizations to invest in low-impact fixes while core friction persists.',
+          'services.s1.approach': 'Questionnaire calibration, multi-criteria satisfaction modeling (including preference disaggregation methods), and segment-level driver analysis across touchpoints.',
+          'services.s1.outcome': 'Action-priority matrix ranking high-leverage improvement areas, clear segment diagnostics, and an executive briefing tailored for immediate managerial follow-through.',
+
+          'services.s2.title': 'Smart Decision Systems & Dashboards',
+          'services.s2.tagline': 'Multi-criteria decision frameworks tested for stability under uncertainty',
+          'services.s2.problem': 'Strategic investments, vendor selections, and resource allocations involve conflicting criteria, subjective weights, and uncertainty—making ad-hoc spreadsheets fragile.',
+          'services.s2.approach': 'Structured criteria hierarchy design, preference weighting elicitation, robustness and sensitivity analysis across weight perturbations, and decision-oriented KPI synthesis.',
+          'services.s2.outcome': 'Custom decision-support scoring tool or interactive dashboard, documented sensitivity bounds showing when rankings hold, and transparent audit trails for stakeholders.',
+
+          'services.s3.title': 'Operational Efficiency & Process Optimization',
+          'services.s3.tagline': 'Workflow diagnostics and lean process redesign for measurable throughput gains',
+          'services.s3.problem': 'Growing teams and service operations often accumulate repetitive handoffs, scheduling delays, and inconsistent execution that quietly erode margins and quality.',
+          'services.s3.approach': 'End-to-end operational flow mapping, bottleneck and cycle-time diagnostics, resource utilization review, and targeted process standardization.',
+          'services.s3.outcome': 'Streamlined standard operating workflows, prioritized quick-win vs. structural interventions, and practical tracking metrics for sustained efficiency.',
+
+          'method.eyebrow': 'Methodology & Selected Work',
+          'method.title': 'Disciplined method, proven in practice',
+          'method.subtitle': 'How we structure ambiguous problems, stress-test decision criteria, and deliver reliable outcomes across organizations and sectors.',
+          'method.stepsEyebrow': '3-Step Engagement Methodology',
+          'method.stepsTitle': 'From problem framing to stress-tested execution',
+          'method.step1Title': 'Diagnose & Structure',
+          'method.step1Desc': 'Clarify strategic objectives, map operational constraints, and audit available datasets so the true decision problem is framed accurately from day one.',
+          'method.step2Title': 'Model, Weight & Stress-Test',
+          'method.step2Desc': 'Build multi-criteria or satisfaction models, calibrate criterion weights, and run sensitivity checks to verify that conclusions remain steady under uncertainty.',
+          'method.step3Title': 'Actionable Decisions & Dashboards',
+          'method.step3Desc': 'Translate analytical outputs into clear priority rankings, lightweight decision dashboards, and concrete action plans ready for confident execution.',
+          'method.casesEyebrow': 'Selected Work & Case Highlights',
+          'method.casesTitle': 'Representative projects & analytical experience',
+          'method.lblContext': 'Context',
+          'method.lblApproach': 'Approach',
+          'method.lblOutcome': 'Outcome',
+          'method.c1Tag': 'Energy Sector',
+          'method.c1Title': 'Employee Satisfaction Analytics',
+          'method.c1Context': 'Organizational employee satisfaction assessment across diverse workforce groups and operational units.',
+          'method.c1Approach': 'Structured survey analysis isolating key drivers of workplace satisfaction and organizational friction points rather than relying on surface averages.',
+          'method.c1Outcome': 'Clear, prioritized roadmap guiding targeted leadership and human-resources interventions.',
+          'method.c2Tag': 'Institutional & Higher Education Data',
+          'method.c2Title': 'Graduate Tracking & Institutional Data Analytics',
+          'method.c2Context': 'Large-scale graduate employment and career tracking datasets across engineering disciplines, including EUROGRADUATE reporting workflows.',
+          'method.c2Approach': 'Rigorous data cleaning, schema validation, structured dataset/API handling, and multi-dimensional analytical reporting.',
+          'method.c2Outcome': 'Reliable, audit-ready insights supporting institutional evaluation and longitudinal career outcomes analysis.',
+          'method.c3Tag': 'Hospitality · Chania',
+          'method.c3Title': 'Operational Efficiency & Guest Experience Audit',
+          'method.c3Context': 'Daily operational workflow and guest experience review for boutique accommodation in Chania.',
+          'method.c3Approach': 'End-to-end review of operational routines, recurring bottlenecks, and high-impact guest satisfaction touchpoints.',
+          'method.c3Outcome': 'Practical, low-friction recommendations that streamlined daily operations and strengthened service consistency.',
+          'method.ctaTitle': 'Have a similar decision or analytical challenge?',
+          'method.ctaDesc': 'Let’s discuss how a structured diagnostic can bring clarity before you commit resources.',
+          'method.ctaBtn': 'Schedule a Discovery Call',
+
+          'about.eyebrow': 'About DeciOpt Advisory',
+          'about.title': 'Rigorous methodology, practical execution',
+          'about.subtitle': 'Founded to bridge quantitative decision science with real-world operational leadership.',
+          'about.role': 'Founder & Decision & Analytics Consultant',
+          'about.location': 'Chania, Crete · Advisory across Greece & Europe',
+          'about.compTitle': 'Core Competencies',
+          'about.comp1': 'Multi-Criteria Decision Analysis (MCDA) & Weight Calibration',
+          'about.comp2': 'Model Robustness & Sensitivity Analysis Under Uncertainty',
+          'about.comp3': 'Customer & Employee Satisfaction Modeling',
+          'about.comp4': 'Institutional Data Management & Operational Optimization',
+          'about.bioP1': 'Stratos Kartsonakis is the founder of DeciOpt Advisory, specializing in multi-criteria decision analysis, satisfaction measurement, and operational efficiency. Alongside his doctoral research in decision support systems and model robustness, he brings hands-on experience in data management, institutional tracking studies, and organizational satisfaction analytics—including employee satisfaction analysis projects for major organizations.',
+          'about.bioP2': 'His academic and applied work focuses on a practical question faced by every leadership team: how to structure complex choices, weigh competing priorities transparently, and verify that a decision holds up when underlying assumptions shift.',
+          'about.bioP3': 'Through DeciOpt Advisory, he partners directly with business owners, executives, and institutions—translating rigorous analytical methods into clear, usable tools without unnecessary complexity.',
+          'about.ctaPrimary': 'Connect with Stratos',
+          'about.ctaSecondary': 'View Selected Work',
+
+          'contact.eyebrow': 'Contact & Consultation',
+          'contact.title': 'Start a focused conversation',
+          'contact.subtitle': 'Reach out directly or send a brief overview of your challenge to schedule an introductory consultation.',
+          'contact.cardRole': 'Decision & Analytics Consultant',
+          'contact.lblLocation': 'Location',
+          'contact.locationValue': 'Chania, Crete, Greece',
+          'contact.lblPhone': 'Phone',
+          'contact.lblEmail': 'Email',
+          'contact.copyEmail': 'Copy Email',
+          'contact.copiedEmail': 'Copied!',
+          'contact.cardNote': 'Available for in-person consultations in Crete and remote advisory engagements across Greece and Europe.',
+          'contact.formTitle': 'Request a Consultation',
+          'contact.formSubtitle': 'Complete the form below and we will respond within one business day.',
+          'contact.fName': 'Full Name',
+          'contact.fNamePh': 'e.g. Alex Papadopoulos',
+          'contact.fOrg': 'Organization / Company',
+          'contact.fOrgPh': 'e.g. Aegean Hospitality Group',
+          'contact.fEmail': 'Email Address',
+          'contact.fPhone': 'Phone Number',
+          'contact.fService': 'Service of Interest',
+          'contact.opt1': 'Customer & Employee Satisfaction Analytics',
+          'contact.opt2': 'Smart Decision Systems & Dashboards',
+          'contact.opt3': 'Operational Efficiency & Process Optimization',
+          'contact.opt4': 'General Advisory Inquiry',
+          'contact.fMessage': 'Brief Message',
+          'contact.fMessagePh': 'Briefly describe the decision challenge, satisfaction survey, or operational process you would like to discuss...',
+          'contact.errName': 'Please enter your name.',
+          'contact.errEmail': 'Please enter a valid email address.',
+          'contact.errMessage': 'Please provide a brief summary of your inquiry.',
+          'contact.submitBtn': 'Submit Consultation Request',
+          'contact.responseNote': 'Direct & confidential communication.',
+          'contact.confirmTitle': 'Consultation Request Ready',
+          'contact.sendEmailClient': 'Send via Email Client',
+          'contact.editBtn': 'Edit Request',
+
+          'footer.rights': 'All rights reserved.'
+        },
+
+        el: {
+          'nav.home': 'Αρχική',
+          'nav.services': 'Υπηρεσίες',
+          'nav.methodology': 'Μεθοδολογία & Έργα',
+          'nav.about': 'Σχετικά',
+          'nav.contact': 'Επικοινωνία',
+          'nav.cta': 'Κλείστε Συνάντηση',
+
+          'home.badge': 'Ικανοποίηση Πελατών · Συστήματα Αποφάσεων · Λειτουργική Αποδοτικότητα',
+          'home.tagline': 'Καθαρότητα πριν τη δέσμευση',
+          'home.subtitle': 'Συμβουλευτική υποστήριξη αποφάσεων, ανάλυση ικανοποίησης πελατών και εργαζομένων, και βελτιστοποίηση λειτουργικής αποδοτικότητας για οργανισμούς που χρειάζονται αποφάσεις με αντοχή στην αβεβαιότητα.',
+          'home.primaryCta': 'Ζητήστε Συμβουλευτική',
+          'home.secondaryCta': 'Δείτε τις Υπηρεσίες',
+          'home.pillarsEyebrow': 'Βασικοί Άξονες',
+          'home.pillarsTitle': 'Τρεις πυλώνες δομημένης καθαρότητας',
+          'home.viewAllServices': 'Αναλυτική παρουσίαση υπηρεσιών',
+          'home.p1Title': 'Μέτρηση Ικανοποίησης Πελατών & Εργαζομένων',
+          'home.p1Desc': 'Πέρα από τους επιφανειακούς μέσους όρους: εντοπίζουμε τι πραγματικά καθορίζει την ικανοποίηση, τη διακράτηση και την ποιότητα υπηρεσιών.',
+          'home.p2Title': 'Έξυπνα Συστήματα Υποστήριξης Αποφάσεων & Dashboards',
+          'home.p2Desc': 'Πολυκριτηριακά μοντέλα αξιολόγησης και στοχευμένα dashboards που κρατούν τις στρατηγικές επιλογές σταθερές όταν αλλάζουν οι συνθήκες.',
+          'home.p3Title': 'Λειτουργική Αποδοτικότητα & Βελτιστοποίηση Διαδικασιών',
+          'home.p3Desc': 'Εντοπισμός σημείων τριβής, καθυστερήσεων και αστοχιών στη ροή εργασίας με πρακτικά, εφαρμόσιμα σχέδια βελτίωσης.',
+          'home.learnMore': 'Περισσότερα για την υπηρεσία',
+          'home.posEyebrow': 'Πέρα από τα Απλά Γραφήματα',
+          'home.posTitle': 'Αποφάσεις φτιαγμένες να αντέχουν στην αβεβαιότητα',
+          'home.posDesc': 'Τα δεδομένα από μόνα τους δεν αρκούν. Συνδυάζουμε πολυκριτηριακή ανάλυση αποφάσεων, ελέγχους ευαισθησίας και ουσιαστική λειτουργική διάγνωση ώστε οι επιλογές σας να στέκονται σταθερές.',
+          'home.posCta': 'Μεθοδολογία & Επιλεγμένα Έργα',
+          'home.posAbout': 'Γνωρίστε τον Ιδρυτή',
+
+          'services.eyebrow': 'Υπηρεσίες Συμβουλευτικής',
+          'services.title': 'Δομημένη αναλυτική υποστήριξη για κρίσιμες επιλογές',
+          'services.subtitle': 'Κάθε συνεργασία οργανώνεται γύρω από ένα σαφές πρόβλημα, διαφανή μεθοδολογία και απτά παραδοτέα έτοιμα για άμεση διοικητική αξιοποίηση.',
+          'services.inquireBtn': 'Ενδιαφέρομαι για την Υπηρεσία',
+          'services.lblProblem': 'Το Πρόβλημα',
+          'services.lblApproach': 'Αναλυτική Προσέγγιση',
+          'services.lblDeliverables': 'Παραδοτέα & Αποτέλεσμα',
+
+          'services.s1.title': 'Μέτρηση Ικανοποίησης Πελατών & Εργαζομένων',
+          'services.s1.tagline': 'Διάγνωση πραγματικών παραγόντων ικανοποίησης αντί για γενικούς μέσους όρους',
+          'services.s1.problem': 'Οι συγκεντρωτικοί μέσοι όροι κρύβουν πού ακριβώς χάνεται η ικανοποίηση πελατών ή προσωπικού, οδηγώντας σε δαπάνες χαμηλής απόδοσης ενώ τα βασικά προβλήματα παραμένουν.',
+          'services.s1.approach': 'Σχεδιασμός και στάθμιση ερωτηματολογίων, πολυκριτηριακή μοντελοποίηση ικανοποίησης (με μεθόδους αποσύνθεσης προτιμήσεων) και ανάλυση κρίσιμων παραγόντων ανά ομάδα.',
+          'services.s1.outcome': 'Πίνακας προτεραιοποίησης παρεμβάσεων υψηλής απόδοσης, καθαρή εικόνα ανά τμήμα/κοινό και συνοπτική έκθεση διοίκησης για στοχευμένες κινήσεις.',
+
+          'services.s2.title': 'Έξυπνα Συστήματα Υποστήριξης Αποφάσεων & Dashboards',
+          'services.s2.tagline': 'Πολυκριτηριακά πλαίσια επιλογής ελεγμένα ως προς τη σταθερότητά τους',
+          'services.s2.problem': 'Στρατηγικές επενδύσεις, επιλογές προμηθευτών και κατανομή πόρων περιλαμβάνουν αντικρουόμενα κριτήρια και αβεβαιότητα — κάνοντας τα πρόχειρα υπολογιστικά φύλλα ευάλωτα.',
+          'services.s2.approach': 'Δόμηση ιεραρχίας κριτηρίων, προσδιορισμός βαρύτητας προτιμήσεων, έλεγχος ανθεκτικότητας και ευαισθησίας σε μεταβολές βαρών και σύνθεση δεικτών KPI.',
+          'services.s2.outcome': 'Εξατομικευμένο εργαλείο βαθμολόγησης ή διαδραστικό dashboard, τεκμηριωμένα όρια σταθερότητας των αποτελεσμάτων και πλήρης διαφάνεια τεκμηρίωσης.',
+
+          'services.s3.title': 'Λειτουργική Αποδοτικότητα & Βελτιστοποίηση Διαδικασιών',
+          'services.s3.tagline': 'Διάγνωση ροών εργασίας και στοχευμένος ανασχεδιασμός διαδικασιών',
+          'services.s3.problem': 'Καθώς μια επιχείρηση ή ομάδα αναπτύσσεται, συσσωρεύονται επαναλαμβανόμενα βήματα, καθυστερήσεις συντονισμού και ασυνέπειες που φθείρουν χρόνο και ποιότητα.',
+          'services.s3.approach': 'Χαρτογράφηση λειτουργικών ροών από άκρη σε άκρη, εντοπισμός σημείων συμφόρησης (bottlenecks), αξιολόγηση αξιοποίησης πόρων και τυποποίηση διαδικασιών.',
+          'services.s3.outcome': 'Ξεκάθαρες τυποποιημένες ροές εργασίας, ιεράρχηση άμεσων και δομικών βελτιώσεων και πρακτικοί δείκτες παρακολούθησης της αποδοτικότητας.',
+
+          'method.eyebrow': 'Μεθοδολογία & Επιλεγμένα Έργα',
+          'method.title': 'Πειθαρχημένη μέθοδος, δοκιμασμένη στην πράξη',
+          'method.subtitle': 'Πώς οργανώνουμε σύνθετα ζητήματα, ελέγχουμε την αντοχή των κριτηρίων και παραδίδουμε αξιόπιστα αποτελέσματα σε οργανισμούς και επιχειρήσεις.',
+          'method.stepsEyebrow': 'Μεθοδολογία Συνεργασίας 3 Βημάτων',
+          'method.stepsTitle': 'Από τη σωστή διατύπωση του προβλήματος στην εφαρμογή',
+          'method.step1Title': 'Διάγνωση & Δόμηση',
+          'method.step1Desc': 'Αποσαφηνίζουμε τους στόχους, χαρτογραφούμε τους περιορισμούς και ελέγχουμε τα διαθέσιμα δεδομένα ώστε το πραγματικό πρόβλημα απόφασης να τεθεί σωστά εξαρχής.',
+          'method.step2Title': 'Μοντελοποίηση, Στάθμιση & Έλεγχος Αντοχής',
+          'method.step2Desc': 'Αναπτύσσουμε πολυκριτηριακά μοντέλα ή μοντέλα ικανοποίησης, βαθμονομούμε τα βάρη των κριτηρίων και εκτελούμε ελέγχους ευαισθησίας υπό αβεβαιότητα.',
+          'method.step3Title': 'Εφαρμόσιμες Αποφάσεις & Dashboards',
+          'method.step3Desc': 'Μεταφράζουμε τα ευρήματα σε σαφή ιεράρχηση προτεραιοτήτων, εύχρηστα dashboards αποφάσεων και συγκεκριμένο πλάνο υλοποίησης.',
+          'method.casesEyebrow': 'Επιλεγμένα Έργα & Εμπειρία',
+          'method.casesTitle': 'Αντιπροσωπευτικά έργα και αναλυτική εμπειρία',
+          'method.lblContext': 'Πλαίσιο',
+          'method.lblApproach': 'Προσέγγιση',
+          'method.lblOutcome': 'Αποτέλεσμα',
+          'method.c1Tag': 'Ενεργειακός Τομέας',
+          'method.c1Title': 'Ανάλυση Ικανοποίησης Εργαζομένων',
+          'method.c1Context': 'Αποτίμηση της ικανοποίησης ανθρώπινου δυναμικού σε οργανισμό του ενεργειακού κλάδου, σε διαφορετικές ομάδες και μονάδες.',
+          'method.c1Approach': 'Δομημένη ανάλυση δεδομένων έρευνας για την απομόνωση των βασικών παραγόντων ικανοποίησης και των σημείων τριβής, πέρα από επιφανειακούς μέσους όρους.',
+          'method.c1Outcome': 'Σαφής ιεράρχηση προτεραιοτήτων για στοχευμένες παρεμβάσεις διοίκησης και ανθρώπινου δυναμικού.',
+          'method.c2Tag': 'Θεσμικά Δεδομένα & Τριτοβάθμια Εκπαίδευση',
+          'method.c2Title': 'Παρακολούθηση Αποφοίτων & Θεσμική Ανάλυση Δεδομένων',
+          'method.c2Context': 'Μεγάλα σύνολα δεδομένων επαγγελματικής απορρόφησης και παρακολούθησης αποφοίτων μηχανικών, συμπεριλαμβανομένων ροών αναφοράς EUROGRADUATE.',
+          'method.c2Approach': 'Αυστηρός καθαρισμός δεδομένων, έλεγχος εγκυρότητας σχημάτων, διαχείριση API/datasets και πολυδιάστατη αναλυτική αναφορά.',
+          'method.c2Outcome': 'Αξιόπιστα, πλήρως τεκμηριωμένα ευρήματα για θεσμική αξιολόγηση και διαχρονική παρακολούθηση σταδιοδρομίας.',
+          'method.c3Tag': 'Φιλοξενία · Χανιά',
+          'method.c3Title': 'Έλεγχος Λειτουργικής Αποδοτικότητας & Εμπειρίας Επισκεπτών',
+          'method.c3Context': 'Αξιολόγηση καθημερινών λειτουργικών ροών και εμπειρίας επισκεπτών σε boutique κατάλυμα στα Χανιά.',
+          'method.c3Approach': 'Συνολικός έλεγχος καθημερινών διαδικασιών, επαναλαμβανόμενων καθυστερήσεων και κρίσιμων σημείων επαφής με τον επισκέπτη.',
+          'method.c3Outcome': 'Πρακτικές, άμεσα εφαρμόσιμες προτάσεις που απλοποίησαν την καθημερινή λειτουργία και ενίσχυσαν τη συνέπεια εξυπηρέτησης.',
+          'method.ctaTitle': 'Αντιμετωπίζετε ένα παρόμοιο ζήτημα απόφασης ή ανάλυσης;',
+          'method.ctaDesc': 'Ας συζητήσουμε πώς μια δομημένη διάγνωση μπορεί να φέρει καθαρότητα πριν δεσμεύσετε πόρους.',
+          'method.ctaBtn': 'Κλείστε μια Σύντομη Συζήτηση',
+
+          'about.eyebrow': 'Σχετικά με το DeciOpt Advisory',
+          'about.title': 'Αυστηρή μεθοδολογία, πρακτική εφαρμογή',
+          'about.subtitle': 'Δημιουργήθηκε για να συνδέσει την ποσοτική επιστήμη των αποφάσεων με την καθημερινή διοικητική πράξη.',
+          'about.role': 'Ιδρυτής & Σύμβουλος Αποφάσεων και Αναλυτικής',
+          'about.location': 'Χανιά, Κρήτη · Συνεργασίες σε όλη την Ελλάδα & την Ευρώπη',
+          'about.compTitle': 'Βασικές Εξειδικεύσεις',
+          'about.comp1': 'Πολυκριτηριακή Ανάλυση Αποφάσεων (MCDA) & Στάθμιση Κριτηρίων',
+          'about.comp2': 'Ανθεκτικότητα Μοντέλων & Ανάλυση Ευαισθησίας υπό Αβεβαιότητα',
+          'about.comp3': 'Μοντελοποίηση Ικανοποίησης Πελατών & Εργαζομένων',
+          'about.comp4': 'Διαχείριση Θεσμικών Δεδομένων & Λειτουργική Βελτιστοποίηση',
+          'about.bioP1': 'Ο Στράτος Καρτσωνάκης είναι ιδρυτής του DeciOpt Advisory, με εξειδίκευση στην πολυκριτηριακή ανάλυση αποφάσεων, τη μέτρηση ικανοποίησης και τη λειτουργική αποδοτικότητα. Παράλληλα με τη διδακτορική του έρευνα στα συστήματα υποστήριξης αποφάσεων και την ανθεκτικότητα μοντέλων, διαθέτει ουσιαστική εμπειρία στη διαχείριση δεδομένων, σε θεσμικές μελέτες παρακολούθησης αποφοίτων και σε έργα ανάλυσης ικανοποίησης εργαζομένων για μεγάλους οργανισμούς.',
+          'about.bioP2': 'Το ακαδημαϊκό και εφαρμοσμένο του έργο εστιάζει σε ένα πρακτικό ερώτημα που αντιμετωπίζει κάθε διοίκηση: πώς να δομούνται σύνθετες επιλογές, να σταθμίζονται με διαφάνεια αντικρουόμενες προτεραιότητες και να ελέγχεται αν μια απόφαση αντέχει όταν αλλάζουν οι παραδοχές.',
+          'about.bioP3': 'Μέσω του DeciOpt Advisory συνεργάζεται άμεσα με επιχειρηματίες, στελέχη και οργανισμούς — μεταφράζοντας απαιτητικές αναλυτικές μεθόδους σε καθαρά, αξιοποιήσιμα εργαλεία χωρίς περιττή πολυπλοκότητα.',
+          'about.ctaPrimary': 'Επικοινωνήστε με τον Στράτο',
+          'about.ctaSecondary': 'Δείτε Επιλεγμένα Έργα',
+
+          'contact.eyebrow': 'Επικοινωνία & Συμβουλευτική',
+          'contact.title': 'Ξεκινήστε μια στοχευμένη συζήτηση',
+          'contact.subtitle': 'Επικοινωνήστε απευθείας ή στείλτε μια σύντομη περιγραφή του ζητήματός σας για να προγραμματίσουμε μια πρώτη συζήτηση.',
+          'contact.cardRole': 'Σύμβουλος Αποφάσεων & Αναλυτικής',
+          'contact.lblLocation': 'Έδρα',
+          'contact.locationValue': 'Χανιά, Κρήτη',
+          'contact.lblPhone': 'Τηλέφωνο',
+          'contact.lblEmail': 'Email',
+          'contact.copyEmail': 'Αντιγραφή Email',
+          'contact.copiedEmail': 'Αντιγράφηκε!',
+          'contact.cardNote': 'Διαθέσιμος για συναντήσεις δια ζώσης στην Κρήτη και εξ αποστάσεως συνεργασίες σε όλη την Ελλάδα και την Ευρώπη.',
+          'contact.formTitle': 'Αίτημα Συμβουλευτικής',
+          'contact.formSubtitle': 'Συμπληρώστε τα παρακάτω στοιχεία και θα επικοινωνήσουμε μαζί σας εντός μίας εργάσιμης ημέρας.',
+          'contact.fName': 'Ονοματεπώνυμο',
+          'contact.fNamePh': 'π.χ. Αλέξανδρος Παπαδόπουλος',
+          'contact.fOrg': 'Οργανισμός / Επιχείρηση',
+          'contact.fOrgPh': 'π.χ. Όμιλος Φιλοξενίας Αιγαίου',
+          'contact.fEmail': 'Διεύθυνση Email',
+          'contact.fPhone': 'Τηλέφωνο Επικοινωνίας',
+          'contact.fService': 'Υπηρεσία Ενδιαφέροντος',
+          'contact.opt1': 'Μέτρηση Ικανοποίησης Πελατών & Εργαζομένων',
+          'contact.opt2': 'Έξυπνα Συστήματα Υποστήριξης Αποφάσεων & Dashboards',
+          'contact.opt3': 'Λειτουργική Αποδοτικότητα & Βελτιστοποίηση Διαδικασιών',
+          'contact.opt4': 'Γενικό Ερώτημα Συμβουλευτικής',
+          'contact.fMessage': 'Σύντομο Μήνυμα',
+          'contact.fMessagePh': 'Περιγράψτε συνοπτικά το ζήτημα απόφασης, την έρευνα ικανοποίησης ή τη διαδικασία που θέλετε να συζητήσουμε...',
+          'contact.errName': 'Παρακαλώ συμπληρώστε το ονοματεπώνυμό σας.',
+          'contact.errEmail': 'Παρακαλώ εισάγετε έγκυρη διεύθυνση email.',
+          'contact.errMessage': 'Παρακαλώ γράψτε μια σύντομη περιγραφή του αιτήματός σας.',
+          'contact.submitBtn': 'Υποβολή Αιτήματος',
+          'contact.responseNote': 'Άμεση & εμπιστευτική επικοινωνία.',
+          'contact.confirmTitle': 'Το Αίτημά σας είναι Έτοιμο',
+          'contact.sendEmailClient': 'Αποστολή μέσω Email',
+          'contact.editBtn': 'Επεξεργασία Αιτήματος',
+
+          'footer.rights': 'Με επιφύλαξη παντός δικαιώματος.'
+        }
+      };
+
+      // Application State
+      const validRoutes = ['home', 'services', 'methodology', 'about', 'contact'];
+      let currentLang = localStorage.getItem('deciopt_lang') === 'el' ? 'el' : 'en';
+      let currentRoute = 'home';
+
+      // DOM References
+      const pageViews = document.querySelectorAll('.page-view');
+      const desktopNavItems = document.querySelectorAll('.nav-item');
+      const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const interestSelect = document.getElementById('interest');
+
+      // Mobile Menu Toggle
+      function setMobileMenuOpen(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        setMobileMenuOpen(isCurrentlyHidden);
+      });
+
+      // Multi-Page Navigation Router
+      function navigateTo(route, updateHash = true) {
+        const targetRoute = validRoutes.includes(route) ? route : 'home';
+        currentRoute = targetRoute;
+
+        // Toggle active page view exclusively
+        pageViews.forEach((view) => {
+          const isMatch = view.id === `page-${targetRoute}`;
+          view.classList.toggle('hidden', !isMatch);
+        });
+
+        // Update active state on Desktop Navbar
+        desktopNavItems.forEach((item) => {
+          const isActive = item.getAttribute('data-route') === targetRoute;
+          item.classList.toggle('bg-white/15', isActive);
+          item.classList.toggle('text-amberbrand', isActive);
+          item.classList.toggle('font-semibold', isActive);
+          item.classList.toggle('text-white/85', !isActive);
+          item.classList.toggle('hover:text-amberbrand', !isActive);
+          item.classList.toggle('hover:bg-white/5', !isActive);
+        });
+
+        // Update active state on Mobile Drawer
+        mobileNavItems.forEach((item) => {
+          const isActive = item.getAttribute('data-route') === targetRoute;
+          item.classList.toggle('bg-white/15', isActive);
+          item.classList.toggle('text-amberbrand', isActive);
+          item.classList.toggle('font-semibold', isActive);
+          item.classList.toggle('text-white/90', !isActive);
+          item.classList.toggle('hover:bg-white/10', !isActive);
+        });
+
+        if (updateHash && window.location.hash !== `#${targetRoute}`) {
+          history.pushState(null, '', `#${targetRoute}`);
+        }
+
+        setMobileMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // Attach route listeners to all navigation links
+      document.querySelectorAll('.route-link').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const targetRoute = link.getAttribute('data-route') || 'home';
+          navigateTo(targetRoute, true);
+        });
+      });
+
+      // Listen to browser Back/Forward hash changes
+      window.addEventListener('hashchange', () => {
+        const hashRoute = window.location.hash.replace('#', '').trim();
+        navigateTo(validRoutes.includes(hashRoute) ? hashRoute : 'home', false);
+      });
+
+      // Service Card "Inquire About This Service" -> navigates to Contact with service pre-selected
+      document.querySelectorAll('.inquire-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceValue = btn.getAttribute('data-inquire-service');
+          if (serviceValue && interestSelect) {
+            interestSelect.value = serviceValue;
+          }
+          navigateTo('contact', true);
+        });
+      });
+
+      // Language Switcher Logic (preserves active page & selected form option)
+      function applyLanguage(lang) {
+        currentLang = lang === 'el' ? 'el' : 'en';
+        localStorage.setItem('deciopt_lang', currentLang);
+        document.documentElement.lang = currentLang;
+
+        const dict = translations[currentLang];
+
+        // Update text nodes
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Update input & textarea placeholders
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        // Update active state on EN | ΕΛ toggle buttons
+        langButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-lang') === currentLang;
+          btn.classList.toggle('bg-amberbrand', isSelected);
+          btn.classList.toggle('text-petrol-deep', isSelected);
+          btn.classList.toggle('shadow-sm', isSelected);
+          btn.classList.toggle('text-white/80', !isSelected);
+          btn.classList.toggle('hover:text-white', !isSelected);
+        });
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedLang = btn.getAttribute('data-lang');
+          applyLanguage(selectedLang);
+        });
+      });
+
+      // Copy Email to Clipboard (using execCommand fallback for iFrame safety)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailText = document.getElementById('copy-email-text');
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = 'decioptadvisory@gmail.com';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyEmailText.textContent = translations[currentLang]['contact.copiedEmail'];
+            setTimeout(() => {
+              copyEmailText.textContent = translations[currentLang]['contact.copyEmail'];
+            }, 2200);
+          } catch (err) {
+            // Silent fallback if clipboard blocked
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // Consultation Request Form Validation & Confirmation
+      const form = document.getElementById('consultation-form');
+      const confirmationBox = document.getElementById('form-confirmation');
+      const confirmationSummary = document.getElementById('confirmation-summary');
+      const mailtoLaunchBtn = document.getElementById('mailto-launch-btn');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+
+      const nameInput = document.getElementById('full-name');
+      const orgInput = document.getElementById('organization');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const messageInput = document.getElementById('message');
+
+      const errorName = document.getElementById('error-name');
+      const errorEmail = document.getElementById('error-email');
+      const errorMessage = document.getElementById('error-message');
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let isValid = true;
+
+        if (!nameInput.value.trim()) {
+          errorName.classList.remove('hidden');
+          nameInput.classList.add('border-red-500');
+          isValid = false;
+        } else {
+          errorName.classList.add('hidden');
+          nameInput.classList.remove('border-red-500');
+        }
+
+        if (!isValidEmail(emailInput.value)) {
+          errorEmail.classList.remove('hidden');
+          emailInput.classList.add('border-red-500');
+          isValid = false;
+        } else {
+          errorEmail.classList.add('hidden');
+          emailInput.classList.remove('border-red-500');
+        }
+
+        if (!messageInput.value.trim()) {
+          errorMessage.classList.remove('hidden');
+          messageInput.classList.add('border-red-500');
+          isValid = false;
+        } else {
+          errorMessage.classList.add('hidden');
+          messageInput.classList.remove('border-red-500');
+        }
+
+        if (!isValid) return;
+
+        const fullName = nameInput.value.trim();
+        const organization = orgInput.value.trim();
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const interest = interestSelect.value;
+        const selectedOptionLabel = interestSelect.options[interestSelect.selectedIndex].text;
+        const message = messageInput.value.trim();
+
+        const subject = encodeURIComponent(
+          `[DeciOpt Advisory] ${selectedOptionLabel} — ${fullName}${organization ? ' (' + organization + ')' : ''}`
+        );
+        const bodyLines = [
+          `Name / Ονοματεπώνυμο: ${fullName}`,
+          organization ? `Organization / Οργανισμός: ${organization}` : null,
+          `Email: ${email}`,
+          phone ? `Phone / Τηλέφωνο: ${phone}` : null,
+          `Service / Υπηρεσία: ${selectedOptionLabel}`,
+          '',
+          'Message / Μήνυμα:',
+          message
+        ].filter((line) => line !== null);
+
+        mailtoLaunchBtn.setAttribute(
+          'href',
+          `mailto:decioptadvisory@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`
+        );
+
+        confirmationSummary.textContent =
+          currentLang === 'el'
+            ? `Ευχαριστούμε, ${fullName}. Το αίτημά σας για «${selectedOptionLabel}» έχει μορφοποιηθεί και είναι έτοιμο προς αποστολή στο decioptadvisory@gmail.com.`
+            : `Thank you, ${fullName}. Your inquiry regarding "${selectedOptionLabel}" has been formatted and is ready to send to decioptadvisory@gmail.com.`;
+
+        form.classList.add('hidden');
+        confirmationBox.classList.remove('hidden');
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        confirmationBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      // Initialize Language & Initial Route on Load
+      applyLanguage(currentLang);
+      const initialHash = window.location.hash.replace('#', '').trim();
+      navigateTo(validRoutes.includes(initialHash) ? initialHash : 'home', false);
+    });
+  </script>
+</body>
+</html>
